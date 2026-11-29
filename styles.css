@@ -300,6 +300,7 @@ tbody td:nth-child(3) { color: var(--muted); font-size: 12.5px; white-space: now
 }
 .btn-primary:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 8px 20px -10px rgba(0,0,0,.5); }
 .cta-sub { margin: 0; font-size: 11.5px; color: #a7e3dc; }
+.cta-sub a { color: #d8f5f0; text-decoration: underline; text-underline-offset: 2px; }
 
 /* footer */
 .site-foot { background: #0f1a22; color: #cbd5dd; padding: 30px 0 34px; }
