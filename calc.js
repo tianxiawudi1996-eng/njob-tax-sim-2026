@@ -277,29 +277,20 @@
     var basic = 1500000 * people;
     var noranCap = noranLimit(businessIncome);
     var noran = Math.min(Math.max(0, s.noran || 0), noranCap);
-    var social = Math.max(0, s.social || 0);
+    var social = Math.max(0, s.social || 0);   // 국민연금(지역가입자) 전액 소득공제
     var capped = capDeductions([noran]);
     var pen = pensionCredit(s.pension, businessIncome);
     var child = childCredit(children);
 
-    function scenario(useSocial, standard) {
-      var deductions = basic + capped.total + (useSocial ? social : 0);
-      var base = Math.max(0, businessIncome - deductions);
-      var computed = taxOnBase(base);
-      var credits = pen.credit + child + standard;
-      var determined = Math.max(0, computed - credits);
-      var localTax = Math.floor(determined * 0.1);
-      return {
-        deductions: deductions, taxBase: base, computedTax: computed,
-        standard: standard, credits: credits,
-        determined: determined, localTax: localTax, totalBurden: determined + localTax
-      };
-    }
-
-    var optionA = scenario(true, 0);       // 국민연금·건강보험료 소득공제
-    var optionB = scenario(false, 70000);  // 표준세액공제 7만원
-    var useB = social > 0 && optionB.determined < optionA.determined;
-    var r = (social > 0) ? (useB ? optionB : optionA) : scenario(false, 70000);
+    // 사업소득자는 표준세액공제(7만원)를 연금계좌·자녀세액공제와 함께 받을 수 있음
+    // (소득세법 §59의4 ⑨ 2호는 조특법 §122조의3 세액공제 신청 여부만 봄)
+    var deductions = basic + capped.total + social;
+    var base = Math.max(0, businessIncome - deductions);
+    var computed = taxOnBase(base);
+    var standard = 70000;
+    var credits = pen.credit + child + standard;
+    var determined = Math.max(0, computed - credits);
+    var localTax = Math.floor(determined * 0.1);
 
     var wh = withheld33(income);
     return {
@@ -312,20 +303,20 @@
       basic: basic,
       noran: noran, noranCap: noranCap, noranPaid: Math.max(0, s.noran || 0),
       social: social,
-      socialUsed: useB ? 0 : social,
-      deductions: r.deductions,
-      taxBase: r.taxBase,
-      computedTax: r.computedTax,
-      marginalRate: marginalRate(r.taxBase),
+      socialUsed: social,
+      deductions: deductions,
+      taxBase: base,
+      computedTax: computed,
+      marginalRate: marginalRate(base),
       credits: {
         pension: pen.credit, pensionEligible: pen.eligible, pensionRate: pen.rate,
-        child: child, standard: r.standard, total: r.credits
+        child: child, standard: standard, total: credits
       },
-      determined: r.determined,
-      localTax: r.localTax,
-      totalBurden: r.totalBurden,
+      determined: determined,
+      localTax: localTax,
+      totalBurden: determined + localTax,
       withheld: wh,
-      diff: wh.total - r.totalBurden,
+      diff: wh.total - (determined + localTax),
       childCount: children
     };
   }
