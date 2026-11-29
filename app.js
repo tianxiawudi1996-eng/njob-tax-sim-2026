@@ -254,8 +254,13 @@
       out.push(group('1. 소득', incomeRows));
 
       var dedRows = [neg('기본공제 (1인당 150만원 × ' + r.people + '명)', r.basic)];
-      if (r.social > 0) {
-        dedRows.push(neg('4대보험료 본인부담' + (r.socialEstimated ? ' (추정)' : ''), r.social));
+      if (r.socialPension) {
+        dedRows.push(neg('국민연금보험료 (본인부담' + (r.socialEstimated ? ' 추정' : '') + ')', r.socialPension));
+      }
+      if (r.socialHealthUsed) {
+        dedRows.push(neg('건강·장기요양·고용보험료 (특별소득공제)', r.socialHealthUsed));
+      } else if (r.credits.standard) {
+        dedRows.push(row('건강보험료 공제 대신 표준세액공제 적용', '→ 세액공제로 반영', ''));
       }
       dedRows.push(neg('신용카드 등 소득공제', r.card.amount));
       if (r.noran) dedRows.push(neg('노란우산공제', r.noran));
@@ -293,7 +298,7 @@
 
       var d2 = [neg('기본공제 (1인당 150만원 × ' + r.people + '명)', r.basic)];
       if (r.noran) d2.push(neg('노란우산공제 (한도 ' + wonShort(r.noranCap) + ')', r.noran));
-      if (r.social) d2.push(neg('국민연금·건강보험료', r.social));
+      if (r.socialUsed) d2.push(neg('국민연금·건강보험료', r.socialUsed));
       d2.push(row('과세표준', r.taxBase, 'is-total'));
       out.push(group('2. 소득공제', d2));
 
