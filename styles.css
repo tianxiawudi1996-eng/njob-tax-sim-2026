@@ -322,6 +322,7 @@ tbody td:nth-child(3) { color: var(--muted); font-size: 12.5px; white-space: now
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
   .head-nav { display: none; }
+  .tab { font-size: 13px; padding: 9px 2px; white-space: nowrap; }
   .hero { padding: 34px 0 22px; }
   .card { padding: 16px; border-radius: 16px; }
   .mini-grid { grid-template-columns: 1fr 1fr; gap: 10px; }

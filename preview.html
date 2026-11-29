@@ -5,16 +5,18 @@
 <meta name="robots" content="noindex,nofollow">
 <title>preview harness</title>
 <style>
-  body { margin: 0; padding: 16px; background: #e9edf0; font: 12px/1.4 sans-serif; }
-  .row { margin-bottom: 18px; }
-  .cap { margin: 0 0 6px; font-weight: 700; color: #334155; }
-  iframe { border: 1px solid #94a3b8; background: #fff; display: block; }
-  #m { width: 360px; height: 1180px; }
-  #d { width: 1440px; height: 1180px; }
+  body { margin: 0; padding: 14px; background: #e5eaee; font: 12px/1.4 sans-serif; color: #334155; }
+  .row { margin-bottom: 16px; }
+  .cap { margin: 0 0 6px; font-weight: 700; }
+  iframe { border: 1px solid #94a3b8; background: #fff; display: block; overflow: hidden; }
+  .m { width: 360px; height: 820px; }
+  .d { width: 1440px; height: 820px; }
 </style>
 </head>
 <body>
-  <div class="row"><p class="cap">mobile 360px</p><iframe id="m" src="/?v=p360" title="mobile preview"></iframe></div>
-  <div class="row"><p class="cap">desktop 1440px</p><iframe id="d" src="/?v=p1440" title="desktop preview"></iframe></div>
+  <div class="row"><p class="cap">M1 mobile 360 - top</p><iframe class="m" src="/?pv=m1" title="m1"></iframe></div>
+  <div class="row"><p class="cap">M2 mobile 360 - result</p><iframe class="m" src="/?pv=m2#calc" title="m2"></iframe></div>
+  <div class="row"><p class="cap">D1 desktop 1440 - top</p><iframe class="d" src="/?pv=d1" title="d1"></iframe></div>
+  <div class="row"><p class="cap">D2 desktop 1440 - result</p><iframe class="d" src="/?pv=d2#calc" title="d2"></iframe></div>
 </body>
 </html>
